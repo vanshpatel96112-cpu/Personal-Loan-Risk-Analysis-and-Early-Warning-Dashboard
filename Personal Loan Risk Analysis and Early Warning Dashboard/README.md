@@ -1,99 +1,55 @@
-# Customer Payment Risk & Revenue Leakage Analysis System
+# 🏦 Personal Loan Risk Analysis
 
-An interactive Power BI dashboard that identifies high-risk customers, tracks collection performance, and quantifies revenue lost to defaults and delayed payments — turning scattered payment data into a single, actionable view for credit and collections teams.
+An interactive Power BI dashboard that analyzes a bank's personal loan portfolio to evaluate 
+lending performance, borrower segmentation, and credit risk exposure.
 
-![Dashboard Overview](images/01-overview.png)
+## 📊 Overview
 
-## 📌 Project Description
+This project analyzes **38.6K loan applications** worth **$435.8M in funded amount**, 
+providing a 360° view of the loan book across three report pages:
 
-Businesses that extend credit or invoice customers over time face a hidden risk: some customers pay late, some pay partially, and some never pay at all. Most finance teams only discover this after the money is already lost, when it shows up as a write-off or charge-off.
+- **Overview** — KPI summary, monthly application trends, and portfolio breakdown by 
+  state, term, employment length, purpose, and home ownership
+- **Details** — Loan-level drill-down table with funding amount, interest rate, 
+  installment, and amount received
+- **Summary** — Risk segmentation into Good Loans (Fully Paid + Current) vs. Bad Loans 
+  (Charged Off), plus loan status performance metrics
 
-This project builds a 3-page Power BI dashboard that:
-- Segments customers into **low-risk** and **high-risk** payment groups
-- Quantifies **revenue leakage** — the gap between amount billed and amount actually collected
-- Tracks collection performance (interest/penalty rate, average risk score, month-on-month trend)
-- Gives credit & collections teams one place to act **before** losses happen, not after
+## 🔑 Key Metrics
 
-## 🎯 Objectives
+| Metric | Value |
+|---|---|
+| Total Loan Applications | 38.6K |
+| Total Funded Amount | $435.8M |
+| Total Amount Received | $473.1M |
+| Average Interest Rate | 12.0% |
+| Average DTI | 13.3% |
+| Good Loan Rate | 86.2% |
+| Bad Loan Rate | 13.8% |
 
-- Segment customer risk using profile and payment-behavior data
-- Quantify revenue leakage overall and by payment status
-- Monitor collection KPIs and trends over time
-- Enable proactive, data-driven credit decisions
+## 🎯 Key Insights
 
-## 🗂️ Repository Structure
+- Loan applications grew **87%** month-over-month across the year (2.3K → 4.3K)
+- **Debt consolidation** is the dominant loan purpose (~47% of applications)
+- **73.2%** of borrowers choose the longer 60-month term over 36 months
+- Charged-off loans carry a higher average interest rate (13.88%) and DTI (14.00%) 
+  compared to fully paid loans (11.64% / 13.17%) — a clear risk signal
 
-```
-customer-payment-risk-leakage-analysis/
-├── README.md
-├── images/
-│   ├── 01-overview.png
-│   ├── 02-details.png
-│   └── 03-risk-leakage-summary.png
-├── data/
-│   └── (raw/cleaned dataset — add your .csv here)
-└── dashboard/
-    └── (Customer_Payment_Risk_Analysis.pbix — add your Power BI file here)
-```
+## 🛠️ Tools Used
 
-## 🧰 Tech Stack
+- **Power BI** — data modeling, DAX measures, and dashboard design
+- **DAX** — MTD/MoM calculations, Good/Bad loan classification
+- Data cleaning and transformation via Power Query
 
-- **Power BI** — data modeling, DAX measures, dashboard design
-- **Power Query** — data cleaning and transformation
-- **DAX** — custom measures (leakage calculation, MTD/MoM comparisons, risk scoring)
+## 📁 Files
 
-## 🧮 Methodology
+- `Personal_Loan_Risk_Analysis.pbix` — Power BI report file
+- `Personal_Loan_Risk_Analysis.pptx` — Executive summary presentation
+- Dataset: [describe source, e.g., LendingClub loan data / Kaggle dataset]
 
-1. **Data Collection** – Customer-level payment records: amount billed, amount received, payment status, interest/penalty rate, tenure, ownership/profile grade, and purpose of transaction.
-2. **Data Cleaning & Modeling** – Records cleaned, standardized, and modeled in Power BI with relationships between customers, payment status, time, and risk grade.
-3. **Risk Scoring** – Customers grouped by Grade/Sub-Grade risk bands and a Debt-to-Income style risk score to separate low-risk from high-risk accounts.
-4. **Leakage Calculation** –
-   ```
-   Revenue Leakage = Total Amount Billed (Funded) − Total Amount Received
-   ```
-   calculated overall and broken down by payment status/segment.
-5. **Dashboard Design** – Three interactive pages (Overview, Details, Risk & Leakage Summary), filterable by state, grade, and purpose.
+## 📌 Business Use Case
 
-## 📊 Dashboard Pages
-
-### 1. Overview
-![Overview](images/01-overview.png)
-High-level KPIs (total payments, amount billed, amount received, avg interest rate, avg risk score) plus trends by month, geography, term, tenure, purpose, and home ownership.
-
-### 2. Details
-![Details](images/02-details.png)
-Record-level drill-down table for investigating individual customers or specific risk grades.
-
-### 3. Risk & Revenue Leakage Summary
-![Risk & Leakage Summary](images/03-risk-leakage-summary.png)
-The core analysis page — splits customers into low-risk vs. high-risk segments and breaks down amount billed vs. received by payment status (Charged Off / Current / Fully Paid).
-
-## 🔍 Key Insights
-
-- **13.8%** of customers (high-risk segment) drive nearly all of the revenue leakage
-- **~$29M** lost from the high-risk segment alone (billed $66M vs. received $37M)
-- **Charged-off accounts** are the single biggest leakage driver (5,333 records: $65.5M billed vs. $37.3M received)
-- **Low-risk customers over-perform** — 86.2% of customers billed $370M and returned $436M
-- **Grades E, F, G** show the highest concentration of risk, mostly in debt-consolidation and mortgage-holder profiles
-- Transaction volume is growing steadily (**+6.9% MoM**), making early risk detection increasingly important
-
-## ✅ Recommendations
-
-1. Tighten approval criteria for Grade E–G customers
-2. Build early-warning alerts to flag accounts trending toward charge-off
-3. Apply dynamic, risk-based interest/penalty pricing
-4. Make the Revenue Leakage Summary a standing monthly review for the credit & collections team
-
-## 🚀 How to Use
-
-1. Clone this repository
-2. Open `dashboard/Customer_Payment_Risk_Analysis.pbix` in Power BI Desktop
-3. Refresh the data source (point it to your dataset in `data/`)
-4. Use the **State**, **Grade**, and **Purpose** filters to explore the data
-
-## 📄 License
-
-This project is for educational/portfolio purposes.
-
----
-*Built with Power BI to help businesses catch payment risk before it becomes revenue loss.*
+This dashboard helps a bank's risk and credit teams:
+- Monitor loan portfolio health in real time
+- Identify high-risk segments (purpose, term, DTI) for underwriting adjustments
+- Track collection performance against funded amounts
